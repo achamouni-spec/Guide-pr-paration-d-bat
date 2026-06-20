@@ -1,0 +1,596 @@
+<style>
+:root { --accent: #534AB7; --accent-light: #EEEDFE; --accent-mid: #7F77DD; --teal: #0F6E56; --teal-light: #E1F5EE; --coral: #993C1D; --coral-light: #FAECE7; --amber: #854F0B; --amber-light: #FAEEDA; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-size: 15px; line-height: 1.65; color: var(--color-text-primary); }
+.guide { max-width: 660px; margin: 0 auto; padding: 0 0 3rem; }
+.hero { background: var(--accent-light); border-radius: 16px; padding: 2rem 2rem 1.5rem; margin-bottom: 2rem; border: 0.5px solid var(--accent-mid); }
+.hero-badge { display: inline-block; background: var(--accent); color: #EEEDFE; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .04em; }
+.hero h1 { font-size: 24px; font-weight: 500; color: var(--accent); margin-bottom: 8px; line-height: 1.3; }
+.hero p { font-size: 14px; color: var(--color-text-secondary); }
+.toc { background: var(--color-background-secondary); border-radius: 12px; border: 0.5px solid var(--color-border-tertiary); padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+.toc h3 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+.toc-item { font-size: 13px; color: var(--accent); cursor: pointer; padding: 3px 0; }
+.toc-item:hover { text-decoration: underline; }
+.toc-num { color: var(--color-text-tertiary); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.section { margin-bottom: 2.5rem; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.section-num { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+.section-num.teal { background: var(--teal); }
+.section-num.coral { background: var(--coral); }
+.section-num.amber { background: var(--amber); }
+.section-num.purple { background: #7F77DD; }
+.section-num.pink { background: #993556; }
+.section h2 { font-size: 19px; font-weight: 500; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 12px; }
+.card.accent { background: var(--accent-light); border-color: var(--accent-mid); }
+.card.teal { background: var(--teal-light); border-color: #5DCAA5; }
+.card.coral { background: var(--coral-light); border-color: #F0997B; }
+.card.amber { background: var(--amber-light); border-color: #EF9F27; }
+.card-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.card-title.purple { color: var(--accent); }
+.card-title.teal { color: var(--teal); }
+.card-title.coral { color: var(--coral); }
+.card-title.amber { color: var(--amber); }
+.card p, .card li { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+.card ul { padding-left: 18px; }
+.card ul li { margin-bottom: 5px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.role-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 1rem 1.1rem; }
+.role-icon { font-size: 20px; margin-bottom: 6px; }
+.role-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.role-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+.pill { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 20px; margin: 2px 3px 2px 0; font-weight: 500; }
+.pill.purple { background: var(--accent-light); color: var(--accent); }
+.pill.teal { background: var(--teal-light); color: var(--teal); }
+.pill.coral { background: var(--coral-light); color: var(--coral); }
+.pill.amber { background: var(--amber-light); color: var(--amber); }
+.triangle { display: flex; gap: 12px; align-items: stretch; margin-bottom: 12px; }
+.triangle-col { flex: 1; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 1rem; text-align: center; }
+.triangle-icon-wrap { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.triangle-label { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.triangle-sub { font-size: 12px; color: var(--color-text-secondary); }
+.step-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; margin-top: 1px; }
+.step-body { flex: 1; }
+.step-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+.highlight-box { border-left: 3px solid var(--accent); background: var(--accent-light); border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; color: var(--accent); }
+.highlight-box.teal { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+.highlight-box.coral { border-color: var(--coral); background: var(--coral-light); color: var(--coral); }
+.highlight-box.amber { border-color: var(--amber); background: var(--amber-light); color: var(--amber); }
+.aei-row { display: flex; gap: 0; margin-bottom: 16px; border-radius: 12px; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+.aei-col { flex: 1; padding: 14px 14px; }
+.aei-col:not(:last-child) { border-right: 0.5px solid var(--color-border-tertiary); }
+.aei-letter { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.aei-name { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.aei-text { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+.aei-a { background: var(--accent-light); }
+.aei-e { background: var(--teal-light); }
+.aei-i { background: var(--amber-light); }
+.aei-letter.purple { color: var(--accent); }
+.aei-letter.teal { color: var(--teal); }
+.aei-letter.amber { color: var(--amber); }
+.techniques-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.tech-card { background: var(--color-background-secondary); border-radius: 10px; padding: 12px; }
+.tech-icon { font-size: 18px; margin-bottom: 6px; }
+.tech-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.tech-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+.prep-steps { counter-reset: prep; }
+.prep-step { display: flex; gap: 14px; margin-bottom: 14px; }
+.prep-step-num { font-size: 11px; font-weight: 500; color: var(--accent); background: var(--accent-light); border-radius: 20px; padding: 2px 9px; flex-shrink: 0; height: fit-content; margin-top: 1px; }
+.prep-step-body h4 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.prep-step-body p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+.example-block { background: var(--color-background-secondary); border-radius: 10px; padding: 12px 14px; margin: 10px 0; border-left: 3px solid var(--color-border-secondary); }
+.example-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+.example-text { font-size: 13px; color: var(--color-text-primary); font-style: italic; line-height: 1.55; }
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: var(--color-border-secondary); }
+.timeline-item { position: relative; margin-bottom: 18px; }
+.timeline-dot { position: absolute; left: -24px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.timeline-time { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 2px; }
+.timeline-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.timeline-desc { font-size: 13px; color: var(--color-text-secondary); }
+.warning-card { background: var(--coral-light); border: 0.5px solid #F0997B; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--coral); }
+.tip-card { background: var(--teal-light); border: 0.5px solid #5DCAA5; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--teal); }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 2rem 0; }
+.checklist { list-style: none; padding: 0; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px; line-height: 1.5; }
+.checklist li::before { content: '☐'; font-size: 16px; color: var(--accent); flex-shrink: 0; margin-top: -1px; }
+.score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.score-card { background: var(--color-background-secondary); border-radius: 10px; padding: 14px; text-align: center; }
+.score-pct { font-size: 26px; font-weight: 500; color: var(--accent); }
+.score-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.bad-good { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.bad { background: var(--coral-light); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--coral); }
+.good { background: var(--teal-light); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--teal); }
+.bad-label, .good-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+h3 { font-size: 16px; font-weight: 500; margin: 1.25rem 0 0.75rem; }
+@media (max-width: 480px) {
+  .grid-2, .role-grid, .bad-good, .toc-grid { grid-template-columns: 1fr; }
+  .techniques-grid { grid-template-columns: 1fr 1fr; }
+  .triangle { flex-direction: column; }
+  .aei-row { flex-direction: column; border-radius: 12px; }
+  .aei-col:not(:last-child) { border-right: none; border-bottom: 0.5px solid var(--color-border-tertiary); }
+}
+</style>
+
+<div class="guide">
+
+<div class="hero">
+  <div class="hero-badge">Onepoint · Masterclass Débat</div>
+  <h1>Guide complet de préparation au concours de débat parlementaire</h1>
+  <p>Synthèse des trois sessions de masterclass — structure, rhétorique, argumentation et conseils pratiques.</p>
+</div>
+
+<div class="toc">
+  <h3>Sommaire</h3>
+  <div class="toc-grid">
+    <div class="toc-item" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})"><span class="toc-num">01</span>Structure & rôles</div>
+    <div class="toc-item" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"><span class="toc-num">02</span>Triangle rhétorique</div>
+    <div class="toc-item" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"><span class="toc-num">03</span>Méthode AEI</div>
+    <div class="toc-item" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"><span class="toc-num">04</span>Prise de parole</div>
+    <div class="toc-item" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"><span class="toc-num">05</span>Réfutation</div>
+    <div class="toc-item" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})"><span class="toc-num">06</span>Préparation Aristote</div>
+    <div class="toc-item" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})"><span class="toc-num">07</span>Storytelling</div>
+    <div class="toc-item" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})"><span class="toc-num">08</span>Mauvaise foi & pièges</div>
+    <div class="toc-item" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})"><span class="toc-num">09</span>Logistique & règles</div>
+    <div class="toc-item" onclick="document.getElementById('s10').scrollIntoView({behavior:'smooth'})"><span class="toc-num">10</span>Checklist J-1</div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2>Structure du débat & rôles</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">Chaque équipe compte <strong style="color:var(--color-text-primary)">4 orateurs</strong>, chacun avec un rôle précis. Le jury évalue autant le fond que la forme — comprendre son rôle est la base de tout.</p>
+
+  <div class="role-grid">
+    <div class="role-card" style="border-top: 2px solid var(--accent);">
+      <div class="role-icon">🎯</div>
+      <div class="role-name" style="color:var(--accent);">Chef d'équipe</div>
+      <div class="role-desc">Ouvre le débat. Capte l'attention, pose le contexte, annonce le plan et peut avancer un premier argument court. La seule prise de parole entièrement préparable.</div>
+    </div>
+    <div class="role-card" style="border-top: 2px solid #3B8BD4;">
+      <div class="role-icon">⚔️</div>
+      <div class="role-name" style="color:#3B8BD4;">Argumentateur 1</div>
+      <div class="role-desc">Ouvre avec une réfutation de 30 s sur l'argument adverse qui précède, puis développe son bloc thématique (économique, philosophique, social…).</div>
+    </div>
+    <div class="role-card" style="border-top: 2px solid #3B8BD4;">
+      <div class="role-icon">⚔️</div>
+      <div class="role-name" style="color:#3B8BD4;">Argumentateur 2</div>
+      <div class="role-desc">Même structure qu'Argumentateur 1. Approfondit un angle différent. Doit adapter en temps réel si l'adversaire a renversé un argument.</div>
+    </div>
+    <div class="role-card" style="border-top: 2px solid var(--teal);">
+      <div class="role-icon">🏁</div>
+      <div class="role-name" style="color:var(--teal);">Secrétaire général</div>
+      <div class="role-desc">Conclut. Synthétise les échanges, réfute l'ensemble des arguments adverses (sans nouvel argument), et lance un appel à voter. Rôle en grande partie improvisé.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">💡 Avantage statistique : passer en <strong>dernier</strong> dans l'ordre des équipes augmente vos chances — le jury retient mieux la dernière impression.</div>
+
+  <h3>Ordre de passage</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--accent)"></div>
+      <div class="timeline-time">Tour 1</div>
+      <div class="timeline-title">Chef d'équipe A puis Chef d'équipe B</div>
+      <div class="timeline-desc">Contexte, plan, premier argument — entièrement préparable.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#3B8BD4"></div>
+      <div class="timeline-time">Tours 2 & 3</div>
+      <div class="timeline-title">Argumentateurs A1/B1 puis A2/B2</div>
+      <div class="timeline-desc">Réfutation (30 s, improvisée) + bloc d'arguments (préparé).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--teal)"></div>
+      <div class="timeline-time">Tour final</div>
+      <div class="timeline-title">Secrétaires généraux A et B</div>
+      <div class="timeline-desc">Synthèse globale, réfutation générale, appel à voter — majorité improvisée.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num teal">02</div>
+    <h2>Le triangle rhétorique</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">Aristote identifiait trois leviers de persuasion. Un bon orateur les <em>équilibre</em> — trop de logos ennuie, trop de pathos lasse, un ethos faible nuit à la crédibilité.</p>
+
+  <div class="triangle">
+    <div class="triangle-col">
+      <div class="triangle-icon-wrap" style="background:var(--accent-light)">🧠</div>
+      <div class="triangle-label" style="color:var(--accent)">Logos</div>
+      <div class="triangle-sub">Faits, chiffres, raisonnement logique, preuves. La force de l'argument en lui-même.</div>
+    </div>
+    <div class="triangle-col">
+      <div class="triangle-icon-wrap" style="background:var(--coral-light)">❤️</div>
+      <div class="triangle-label" style="color:var(--coral)">Pathos</div>
+      <div class="triangle-sub">Émotion, histoires, empathie. Ce qui crée la connexion avec l'audience.</div>
+    </div>
+    <div class="triangle-col">
+      <div class="triangle-icon-wrap" style="background:var(--teal-light)">✨</div>
+      <div class="triangle-label" style="color:var(--teal)">Ethos</div>
+      <div class="triangle-sub">Présence, authenticité, valeurs. La crédibilité que dégage l'orateur.</div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-label">Exemple équilibré — sur l'IA au travail</div>
+    <div class="example-text">
+      « Selon l'OCDE, 14 % des emplois actuels sont fortement exposés à l'automatisation [<span style="color:var(--accent)">Logos</span>]. J'ai rencontré Marie, comptable depuis 20 ans, qui a perdu son poste l'an dernier et ne sait pas comment se reconvertir [<span style="color:var(--coral)">Pathos</span>]. C'est pourquoi, en tant que société, nous avons la responsabilité de ne pas laisser ces personnes derrière [<span style="color:var(--teal)">Ethos</span>]. »
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num coral">03</div>
+    <h2>La méthode AEI</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">Chaque argument doit suivre cette structure en trois temps. Elle garantit clarté, conviction et mémorabilité.</p>
+
+  <div class="aei-row">
+    <div class="aei-col aei-a">
+      <div class="aei-letter purple">A</div>
+      <div class="aei-name" style="color:var(--accent)">Affirmation</div>
+      <div class="aei-text">Énoncez clairement votre thèse en une phrase : <em>"Je pense X car Y."</em> Le jury doit comprendre votre position dès la première seconde.</div>
+    </div>
+    <div class="aei-col aei-e">
+      <div class="aei-letter teal">E</div>
+      <div class="aei-name" style="color:var(--teal)">Explication</div>
+      <div class="aei-text">Développez le raisonnement en enchaînant les "pourquoi". Passez d'une idée à la suivante de façon logique et progressive.</div>
+    </div>
+    <div class="aei-col aei-i">
+      <div class="aei-letter amber">I</div>
+      <div class="aei-name" style="color:var(--amber)">Illustration</div>
+      <div class="aei-text">Ancrez l'argument dans le concret : chiffre frappant, anecdote, métaphore ou exemple marquant. Ce que le jury retiendra.</div>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title teal">Exemple complet — AEI sur le télétravail</div>
+    <p><strong style="color:var(--accent)">A :</strong> Le télétravail généralisé nuit à la cohésion des équipes, parce qu'il supprime les interactions informelles qui sont le ciment des organisations.</p>
+    <p style="margin-top:6px"><strong style="color:var(--teal)">E :</strong> Ces micro-interactions — la pause café, la conversation de couloir — sont le lieu où se transmettent la culture d'entreprise, la confiance et l'entraide spontanée. Sans elles, les équipes deviennent des ensembles de tâches plutôt que des collectifs humains.</p>
+    <p style="margin-top:6px"><strong style="color:var(--amber)">I :</strong> Une étude de Microsoft publiée en 2022 montre que les liens faibles entre collègues — ceux que l'on entretient justement dans ces moments informels — ont chuté de 25 % depuis le début du télétravail massif. Ces liens faibles sont pourtant ceux qui favorisent le plus l'innovation.</p>
+  </div>
+
+  <div class="tip-card">✅ <strong>Conseil :</strong> Pour chaque argument que vous préparez, notez d'abord A, E, I sur votre brouillon. Ne passez à la rédaction qu'une fois les trois cases remplies.</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num amber">04</div>
+    <h2>Techniques de prise de parole</h2>
+  </div>
+
+  <h3>Les accroches</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:14px;">Les premières secondes sont décisives. Choisissez votre format d'accroche selon votre personnalité et votre sujet.</p>
+
+  <div class="techniques-grid">
+    <div class="tech-card">
+      <div class="tech-icon">💬</div>
+      <div class="tech-title">Citation</div>
+      <div class="tech-desc">Une phrase d'auteur célèbre qui résonne avec votre thèse. Efficace si elle est inattendue.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📊</div>
+      <div class="tech-title">Statistique</div>
+      <div class="tech-desc">Un chiffre frappant qui surprend et ancre immédiatement le débat dans la réalité.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">❓</div>
+      <div class="tech-title">Question rhétorique</div>
+      <div class="tech-desc">Interpelle l'audience, crée une attente et positionne le jury comme partie prenante.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📖</div>
+      <div class="tech-title">Storytelling</div>
+      <div class="tech-desc">Une mini-histoire (10–15 s) qui illustre l'enjeu. Très puissant si l'histoire est universelle.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">😄</div>
+      <div class="tech-title">Humour</div>
+      <div class="tech-desc">À manier avec précaution. Peut créer un capital sympathie immédiat, mais risqué si mal dosé.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">🎭</div>
+      <div class="tech-title">Mise en scène</div>
+      <div class="tech-desc">Geste, objet, silence inaugural. Marque les esprits si c'est naturel pour vous.</div>
+    </div>
+  </div>
+
+  <h3>Posture & présence</h3>
+  <div class="bad-good">
+    <div class="bad">
+      <div class="bad-label">❌ À éviter</div>
+      Lire ses notes ou réciter mot à mot. Parler trop vite pour tenir dans le temps. S'adresser à son équipe plutôt qu'au jury. Préparer le terrain à l'équipe adverse en annonçant sa propre faiblesse.
+    </div>
+    <div class="good">
+      <div class="good-label">✅ À faire</div>
+      Maintenir le contact visuel avec le jury. Ralentir intentionnellement — poser un déclencheur visuel sur vos notes. Assumer les silences (ils signalent la maîtrise). Commencer ET finir sur une note forte, même pour les argumentateurs.
+    </div>
+  </div>
+
+  <div class="highlight-box teal">🎥 En visio, doublez vos efforts : surjouez légèrement l'énergie et l'articulation, regardez la caméra (et non l'écran), et utilisez des supports visuels si autorisé (images, courtes vidéos).</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num purple">05</div>
+    <h2>L'art de la réfutation</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">La réfutation est la partie la plus improvisée du débat. Elle dure <strong style="color:var(--color-text-primary)">environ 30 secondes</strong> en début de prise de parole (hors chef d'équipe) et cible toujours l'argument qui vient d'être développé.</p>
+
+  <h3>Structure de la réfutation en 3 temps</h3>
+  <div class="step-row">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-title">Identifiez et résumez l'argument adverse</div>
+      <div class="step-desc">« Mon contradicteur vient d'affirmer que X… » — montrez que vous avez écouté et compris.</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-title">Dénoncez la faille ou contre-argumentez</div>
+      <div class="step-desc">Attaquez le raisonnement (et non la personne). Utilisez un contre-exemple, une donnée contradictoire, ou révélez une prémisse fausse.</div>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-title">Pivotez vers votre bloc</div>
+      <div class="step-desc">« C'est justement pourquoi… » — enchaînez naturellement sur vos propres arguments.</div>
+    </div>
+  </div>
+
+  <h3>Les sophismes les plus utilisés en débat</h3>
+  <div class="card">
+    <div class="card-title purple">🪆 Homme de paille</div>
+    <p>Déformer la position adverse pour la rendre plus facile à attaquer. <strong>Défense :</strong> recadrez immédiatement — « Ce n'est pas ce que nous avons dit. Notre position est… »</p>
+  </div>
+  <div class="card">
+    <div class="card-title teal">🔀 Faux dilemme</div>
+    <p>Présenter deux options comme les seules possibles. <strong>Défense :</strong> exposez la troisième voie — « Il existe pourtant une autre option que vous ignorez… »</p>
+  </div>
+  <div class="card">
+    <div class="card-title coral">👤 Ad hominem</div>
+    <p>Attaquer la cohérence entre propos et comportement, ou entre membres d'une équipe. <strong>Défense :</strong> refusez le débat sur la personne, ramenez aux idées — « Parlons des arguments, pas des individus. »</p>
+  </div>
+
+  <div class="warning-card">⚠️ Ne perdez pas de temps à vous défendre sur des arguments absurdes ou des attaques personnelles. Le jury voit ceux qui tombent dans ce piège.</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num pink">06</div>
+    <h2>Méthode de préparation — les 5 étapes d'Aristote</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">La préparation ne commence pas par l'écriture. Elle commence par l'audience. Posez-vous d'abord les questions de Quintilien : <em>Qui ? Quoi ? Où ? Quand ? Comment ? Pourquoi ?</em></p>
+
+  <div class="prep-steps">
+    <div class="prep-step">
+      <div class="prep-step-num">Étape 1</div>
+      <div class="prep-step-body">
+        <h4>Invention — le brainstorming collectif</h4>
+        <p>En équipe, listez TOUS les arguments possibles pour votre camp, sans filtre. Puis anticipez également tous les arguments adverses pour préparer des réfutations. Durée recommandée : 30–45 min.</p>
+      </div>
+    </div>
+    <div class="prep-step">
+      <div class="prep-step-num">Étape 2</div>
+      <div class="prep-step-body">
+        <h4>Structuration — plan & répartition des rôles</h4>
+        <p>Sélectionnez les 2–3 meilleurs arguments, répartissez-les selon les affinités de chacun. Décidez qui couvre l'angle économique, philosophique, social… Évitez les redondances entre orateurs.</p>
+      </div>
+    </div>
+    <div class="prep-step">
+      <div class="prep-step-num">Étape 3</div>
+      <div class="prep-step-body">
+        <h4>Rédaction — texte, puis mise à distance</h4>
+        <p>Rédigez vos prises de parole, puis transformez-les en bullet points clés. Ne lisez JAMAIS un texte au débat — vous perdez l'émotion et la relation avec l'audience.</p>
+      </div>
+    </div>
+    <div class="prep-step">
+      <div class="prep-step-num">Étape 4</div>
+      <div class="prep-step-body">
+        <h4>Mémorisation — le slalom intellectuel</h4>
+        <p>Pas de par cœur ! Pratiquez le "slalom" : parcourez mentalement vos idées dans le désordre pour tester que vous maîtrisez chaque bloc, et pas seulement la séquence. Ajoutez un déclencheur visuel sur vos notes pour penser à ralentir.</p>
+      </div>
+    </div>
+    <div class="prep-step">
+      <div class="prep-step-num">Étape 5</div>
+      <div class="prep-step-body">
+        <h4>Répétition — pratiquer et se faire filmer</h4>
+        <p>Simulez le débat complet en équipe. Regardez des vidéos de débats pour vous inspirer. Entraînez-vous devant vos proches et observez leurs réactions de compréhension. Filmez-vous : c'est le meilleur retour possible.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-card">✅ <strong>Anticipation :</strong> Préparez pour chaque argument adverse potentiel une réfutation courte et tranchante. Plus vous aurez anticipé, plus vous serez serein le jour J.</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 7 -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num teal">07</div>
+    <h2>Storytelling & émotion</h2>
+  </div>
+
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:16px;">L'identification est la clé. Une histoire bien choisie vaut dix statistiques. L'enjeu est de choisir une histoire <strong style="color:var(--color-text-primary)">universelle ou adaptée à votre public</strong> — pas nécessairement vécue personnellement.</p>
+
+  <h3>Deux structures d'histoire</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title purple">Narration classique</div>
+      <ul>
+        <li>Situation initiale</li>
+        <li>Élément perturbateur</li>
+        <li>Péripéties</li>
+        <li>Dénouement</li>
+        <li>Situation finale (morale)</li>
+      </ul>
+      <p style="margin-top:8px">Idéale pour créer de l'empathie sur un cas humain concret.</p>
+    </div>
+    <div class="card">
+      <div class="card-title teal">Matrice STAR</div>
+      <ul>
+        <li><strong>S</strong>ituation — contexte</li>
+        <li><strong>T</strong>âche — enjeu ou mission</li>
+        <li><strong>A</strong>ction — ce qui a été fait</li>
+        <li><strong>R</strong>ésultat — impact concret</li>
+      </ul>
+      <p style="margin-top:8px">Idéale pour des exemples chiffrés ou des cas d'entreprise.</p>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-label">Exemple de mini-histoire (30 secondes)</div>
+    <div class="example-text">« En 2019, une école primaire du Bénin a reçu sa première connexion Internet. L'institutrice, Fatima, a découvert que ses élèves pouvaient maintenant lire des livres numériques en anglais, en français, en fon — leurs langues. En trois mois, le taux de lecture de sa classe a doublé. Voilà ce que la connectivité universelle peut produire, non pas en théorie, mais dans une salle de classe en terre battue. »</div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title amber">Adapter selon l'objectif</div>
+    <ul>
+      <li><strong>Engager :</strong> histoire dynamique, rythme rapide, chute forte</li>
+      <li><strong>Ouvrir l'esprit :</strong> histoire qui renverse un préjugé</li>
+      <li><strong>Créer de l'empathie :</strong> histoire individuelle, détails sensoriels, émotion authentique</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 8 -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num coral">08</div>
+    <h2>Mauvaise foi, pièges & gestion du stress</h2>
+  </div>
+
+  <h3>Gérer le stress et les blancs</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title purple">Phrase de rattrapage</div>
+      <p>Préparez UNE phrase universelle pour rebondir en cas de trou. Ex : <em>« Ce point me semble en réalité illustrer parfaitement ce que je viens de défendre… »</em> Elle vous laisse 5 secondes pour retrouver le fil.</p>
+    </div>
+    <div class="card">
+      <div class="card-title teal">Dédramatiser</div>
+      <p>Le public retient l'impression générale, pas les petits bugs. Un silence assumé passe pour de la maîtrise. Ne cherchez pas à masquer le blanc — posez-le.</p>
+    </div>
+  </div>
+
+  <h3>Gestes à éviter absolument</h3>
+  <div class="warning-card">⚠️ Ne <strong>préparez jamais le terrain à l'équipe adverse</strong> lors de votre passage de parole : ne terminez pas sur une question ouverte ou un aveu de faiblesse. Finissez toujours sur une affirmation forte.</div>
+  <div class="warning-card">⚠️ Ne <strong>lisez pas</strong> vos notes. Posez-les sur la table si besoin, mais maintenez le contact visuel avec le jury pendant au moins 80 % de votre temps de parole.</div>
+  <div class="warning-card">⚠️ Ne <strong>récitez pas par cœur</strong> — si vous perdez le fil, vous avez perdu la parole. Travaillez les idées, pas le texte.</div>
+
+  <h3>Le secret des meilleurs orateurs</h3>
+  <div class="highlight-box">🎉 <strong>Prenez du plaisir.</strong> Plus vous vous amusez, plus le public s'amuse. L'énergie et l'enthousiasme sont contagieux — et le jury le ressent. Le débat est aussi un spectacle.</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 9 -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num amber">09</div>
+    <h2>Logistique & règles du concours</h2>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title purple">⏱ Timing</div>
+      <p>2 min 30 à 6 min par orateur selon le format (avec rab de 10–20 % toléré). Le respect du temps est noté. Entraînez-vous avec un chronomètre.</p>
+    </div>
+    <div class="card">
+      <div class="card-title teal">📋 Préparation</div>
+      <p>Sujets envoyés quelques jours avant — jamais le jour même. Tirage au sort pour les camps et l'ordre de passage.</p>
+    </div>
+    <div class="card">
+      <div class="card-title amber">💬 Communication</div>
+      <p>Échange de notes autorisé pendant le débat : papier en présentiel, chat en visio. Coordonnez-vous discrètement avec votre équipe.</p>
+    </div>
+    <div class="card">
+      <div class="card-title coral" style="color:var(--coral)">🏆 Notation</div>
+      <p>Fond (qualité des arguments, réfutations) + forme (élocution, respect du temps). Points bonus possibles pour la qualité d'élocution. Grille transmise en amont.</p>
+    </div>
+  </div>
+
+  <div class="score-grid" style="margin-top:14px">
+    <div class="score-card">
+      <div class="score-pct">50 %</div>
+      <div class="score-label">Fond — arguments & réfutations</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pct">50 %</div>
+      <div class="score-label">Forme — élocution, timing, posture</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 10 -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num purple">10</div>
+    <h2>Checklist J-1 & J (le jour du concours)</h2>
+  </div>
+
+  <h3>La semaine avant</h3>
+  <ul class="checklist">
+    <li>Brainstorming d'équipe : tous les arguments pour ET contre listés</li>
+    <li>Rôles répartis selon les affinités et les forces de chacun</li>
+    <li>Arguments sélectionnés et structurés en AEI avec illustrations</li>
+    <li>Réfutations préparées pour les 3–4 arguments adverses les plus probables</li>
+    <li>Simulation complète du débat avec chronomètre</li>
+    <li>Chaque orateur s'est filmé et a revu sa prise de parole</li>
+    <li>Accroche et conclusion de chaque prise de parole travaillées spécifiquement</li>
+  </ul>
+
+  <h3>Le jour J</h3>
+  <ul class="checklist">
+    <li>Notes synthétiques (bullet points) imprimées ou prêtes sur tablette</li>
+    <li>Déclencheur visuel sur les notes pour penser à ralentir</li>
+    <li>Phrase de rattrapage mémorisée</li>
+    <li>Rappel de la règle : finir toujours sur une note forte, ne jamais préparer le terrain adverse</li>
+    <li>En visio : caméra à hauteur des yeux, fond sobre, lumière frontale</li>
+    <li>Esprit d'équipe : s'encourager mutuellement avant de passer</li>
+    <li>Se rappeler : le jury retient l'impression générale. S'amuser !</li>
+  </ul>
+
+  <div class="highlight-box" style="margin-top:20px">
+    🏆 <strong>L'objectif final :</strong> créer une rencontre, une relation, une émotion avec l'audience. Le jury ne retient pas vos arguments — il retient comment vous les avez fait <em>ressentir</em>.
+  </div>
+</div>
+
+</div>
